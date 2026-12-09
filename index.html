@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simple — каталог электроники и аксессуаров.">
+  <title>Simple — каталог электроники</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="topline">Бесплатная доставка от 5 000 ₽ · Новинки уже в каталоге</div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Главная навигация">
+      <a class="brand" href="#">simple<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <div class="nav-links" id="mainNav">
+        <a href="#">Главная</a><a href="#catalog" class="active">Каталог</a>
+        <a href="#benefits">Преимущества</a><a href="#footer">Контакты</a>
+      </div>
+      <button class="cart-trigger" id="cartTrigger" aria-label="Открыть корзину">Корзина <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div class="wrap"><p class="eyebrow">Магазин техники Simple</p><h1>Каталог</h1><p>Технологии для работы, дома и отдыха</p></div>
+    </section>
+
+    <section class="wrap catalog-section" id="catalog">
+      <div class="hero">
+        <div><p class="eyebrow">Специальное предложение</p><h2>Техника для твоего ритма</h2>
+          <p>Подборка полезных гаджетов на каждый день.</p><a class="primary-link" href="#productGrid">Смотреть товары</a></div>
+        <img src="img/headphones.webp" alt="Беспроводные наушники" width="374" height="374">
+      </div>
+
+      <div class="catalog-layout">
+        <section class="products-area" aria-label="Товары каталога">
+          <div class="toolbar">
+            <p id="resultsCount" aria-live="polite">Загрузка товаров…</p>
+            <label>Сортировка
+              <select id="sortSelect"><option value="popular">По популярности</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name">По названию</option></select>
+            </label>
+            <button class="filter-toggle" id="filterToggle">Фильтры</button>
+          </div>
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          <nav class="pagination" id="pagination" aria-label="Страницы каталога"></nav>
+        </section>
+
+        <aside class="filters" id="filters">
+          <div class="filter-heading"><h2>Фильтры</h2><button id="closeFilters" aria-label="Закрыть фильтры">×</button></div>
+          <label class="search-label">Поиск<input id="catalogSearch" type="search" placeholder="Название товара"></label>
+          <fieldset><legend>Категории</legend>
+            <label><input type="radio" name="category" value="" checked> Все</label>
+            <label><input type="radio" name="category" value="audio"> Аудио</label>
+            <label><input type="radio" name="category" value="wearables"> Гаджеты</label>
+            <label><input type="radio" name="category" value="home"> Для дома</label>
+            <label><input type="radio" name="category" value="computers"> Компьютеры</label>
+          </fieldset>
+          <fieldset><legend>Цена, ₽</legend>
+            <div class="price-fields"><label>От<input id="minPrice" type="number" min="0" placeholder="0"></label><label>До<input id="maxPrice" type="number" min="0" placeholder="100000"></label></div>
+            <input id="priceRange" type="range" min="0" max="100000" step="1000" value="100000" aria-label="Максимальная цена">
+          </fieldset>
+          <label class="stock-label"><input id="inStock" type="checkbox"> Только в наличии</label>
+          <button class="reset-button" id="resetFilters">Сбросить фильтры</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits"><div class="wrap benefit-grid">
+      <article><span>↗</span><div><h3>Быстрая доставка</h3><p>Доставим заказ в удобное время.</p></div></article>
+      <article><span>✓</span><div><h3>Гарантия качества</h3><p>Официальная гарантия на технику.</p></div></article>
+      <article><span>♡</span><div><h3>Поддержка</h3><p>Поможем подобрать устройство.</p></div></article>
+    </div></section>
+  </main>
+
+  <footer id="footer"><div class="wrap footer-inner"><a class="brand" href="#">simple<span>.</span></a><p>© 2026 Simple · Практическая работа № 10</p><p>Андреева Арина · ИСП-306</p></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="mini-cart" id="miniCart" aria-label="Мини-корзина" aria-hidden="true">
+    <div class="mini-cart-head"><h2>Корзина</h2><button id="closeCart" aria-label="Закрыть корзину">×</button></div>
+    <div id="cartItems"><p class="muted">Корзина пока пуста.</p></div>
+    <div class="cart-total">Итого: <strong id="cartTotal">0 ₽</strong></div>
+  </aside>
+
+  <dialog class="product-dialog" id="productDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Закрыть">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">Товар добавлен в корзину</div>
+</body>
+</html>
