@@ -21,7 +21,7 @@
         <a href="#">Главная</a><a href="#catalog" class="active">Каталог</a>
         <a href="#benefits">Преимущества</a><a href="#footer">Контакты</a>
       </div>
-      <button class="cart-trigger" id="cartTrigger" aria-label="Открыть корзину">Корзина <span id="cartCount">0</span></button>
+      <button class="cart-trigger" id="cartTrigger" aria-label="Открыть корзину">Корзина <span class="cart-count" id="cartCount">0</span></button>
     </nav>
   </header>
 
@@ -62,7 +62,7 @@
           </fieldset>
           <fieldset><legend>Цена, ₽</legend>
             <div class="price-fields"><label>От<input id="minPrice" type="number" min="0" placeholder="0"></label><label>До<input id="maxPrice" type="number" min="0" placeholder="100000"></label></div>
-            <input id="priceRange" type="range" min="0" max="100000" step="1000" value="100000" aria-label="Максимальная цена">
+            <input class="price-range" id="priceRange" type="range" min="0" max="100000" step="1000" value="100000" aria-label="Максимальная цена">
           </fieldset>
           <label class="stock-label"><input id="inStock" type="checkbox"> Только в наличии</label>
           <button class="reset-button" id="resetFilters">Сбросить фильтры</button>
